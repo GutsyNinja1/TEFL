@@ -138,8 +138,8 @@ Schemas: `grammarChoice { items: {sentence with "___", options: string[], answer
 
 Schema: `writing { prompt, model?: string, lines: number }`. Lesson/print: prompt + ruled lines. Parent mode: Turkish instruction + "Bitti ✅" button + rating faces (😀 🙂 😕), reporting `{correct:1,total:1,rating}`. Never collects text in parent mode.
 
-- [ ] Tests: `parent mode reports done with the chosen rating`; `parent mode has no text input`; `print mode renders N lines`.
-- [ ] FAIL → implement → PASS → commit.
+- [x] Tests: `parent mode reports done with the chosen rating`; `parent mode has no text input`; `print mode renders N lines`.
+- [x] FAIL → implement → PASS → commit.
 
 ### Task 9: Progress store (local)
 

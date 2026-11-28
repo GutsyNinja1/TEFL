@@ -14,10 +14,6 @@ const activityBase = {
   printable: z.boolean(),
 };
 
-// Type-specific fields are added by later tasks (4–8). Until then, extra
-// fields are kept (passthrough) rather than silently stripped.
-const activityOf = <T extends string>(type: T) =>
-  z.object({ ...activityBase, type: z.literal(type) }).passthrough();
 
 /** A picture is a ChatGPT image path, or an emoji placeholder until images exist. */
 const picture = { image: z.string().min(1).optional(), emoji: z.string().min(1).optional() };
@@ -97,6 +93,17 @@ export const CrosswordSchema = z.object({
     .min(2),
 });
 
+export const WritingSchema = z.object({
+  ...activityBase,
+  type: z.literal('writing'),
+  /** What the child writes about (English). */
+  prompt: z.string().min(1),
+  /** An example answer for the teacher/parent; never shown on the printed page. */
+  model: z.string().min(1).optional(),
+  /** Number of ruled lines to write on. */
+  lines: z.number().int().min(1).max(20),
+});
+
 const MapPrepositionsObject = z.object({
   ...activityBase,
   type: z.literal('mapPrepositions'),
@@ -131,7 +138,7 @@ export const ActivitySchema = z.discriminatedUnion('type', [
   GrammarChoiceSchema,
   ReadingQuestionsSchema,
   CrosswordSchema,
-  activityOf('writing'),
+  WritingSchema,
 ]);
 export type Activity = z.infer<typeof ActivitySchema>;
 export type ActivityType = Activity['type'];

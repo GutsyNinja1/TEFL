@@ -30,6 +30,8 @@ function minimalUnit(overrides: Record<string, unknown> = {}) {
             instructionEn: 'Write about your room.',
             instructionTr: 'Çocuğunuzla odasını anlatan iki cümle yazın.',
             printable: true,
+            prompt: 'Where are your things?',
+            lines: 2,
           },
         ] as Record<string, unknown>[],
       },

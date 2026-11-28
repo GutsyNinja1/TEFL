@@ -13,3 +13,5 @@ registerActivity('grammarChoice', GrammarChoice);
 registerActivity('readingQuestions', ReadingQuestions);
 import { Crossword } from './crossword/Crossword';
 registerActivity('crossword', Crossword);
+import { WritingTask } from './WritingTask';
+registerActivity('writing', WritingTask);
