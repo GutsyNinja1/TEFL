@@ -1,0 +1,18 @@
+{
+  "id": "book1",
+  "title": "Book 1 (Starters)",
+  "units": [
+    { "id": "u01-where-things-are", "title": "Where things are", "order": 1, "ready": false },
+    { "id": "u02-hello-numbers", "title": "Hello and numbers", "order": 2, "ready": false },
+    { "id": "u03-colours", "title": "Colours", "order": 3, "ready": false },
+    { "id": "u04-school-things", "title": "School things", "order": 4, "ready": false },
+    { "id": "u05-toys", "title": "Toys", "order": 5, "ready": false },
+    { "id": "u06-my-family", "title": "My family", "order": 6, "ready": false },
+    { "id": "u07-animals", "title": "Animals", "order": 7, "ready": false },
+    { "id": "u08-body-and-face", "title": "Body and face", "order": 8, "ready": false },
+    { "id": "u09-clothes", "title": "Clothes", "order": 9, "ready": false },
+    { "id": "u10-food", "title": "Food", "order": 10, "ready": false },
+    { "id": "u11-my-house", "title": "My house", "order": 11, "ready": false },
+    { "id": "u12-the-park-and-sport", "title": "The park and sport", "order": 12, "ready": false }
+  ]
+}

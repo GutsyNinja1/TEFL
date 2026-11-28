@@ -1,0 +1,903 @@
+{
+  "id": "u01-where-things-are",
+  "book": 1,
+  "order": 1,
+  "title": "Where things are",
+  "theme": "Prepositions, rooms and furniture",
+  "ready": false,
+  "lessons": [
+    {
+      "id": "u01-l1",
+      "title": "In, on, under",
+      "goals": [
+        "Say where things are with in, on and under",
+        "Name furniture: table, chair, bed, sofa, box",
+        "Ask and answer: Where is the cat? It's under the table."
+      ],
+      "activities": [
+        {
+          "id": "u01-l1-words",
+          "type": "pictureMatch",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Listen and match the words and the pictures.",
+          "pairs": [
+            {
+              "word": "table",
+              "emoji": "🍽️"
+            },
+            {
+              "word": "chair",
+              "emoji": "🪑"
+            },
+            {
+              "word": "bed",
+              "emoji": "🛏️"
+            },
+            {
+              "word": "sofa",
+              "emoji": "🛋️"
+            },
+            {
+              "word": "box",
+              "emoji": "📦"
+            }
+          ]
+        },
+        {
+          "id": "u01-l1-letters",
+          "type": "missingLetters",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Find the missing letters.",
+          "words": [
+            {
+              "word": "table",
+              "hide": [
+                1,
+                3
+              ],
+              "emoji": "🍽️"
+            },
+            {
+              "word": "chair",
+              "hide": [
+                2
+              ],
+              "emoji": "🪑"
+            },
+            {
+              "word": "bed",
+              "hide": [
+                1
+              ],
+              "emoji": "🛏️"
+            },
+            {
+              "word": "sofa",
+              "hide": [
+                1,
+                3
+              ],
+              "emoji": "🛋️"
+            },
+            {
+              "word": "box",
+              "hide": [
+                1
+              ],
+              "emoji": "📦"
+            }
+          ]
+        },
+        {
+          "id": "u01-l1-map",
+          "type": "mapPrepositions",
+          "homework": [
+            "solo"
+          ],
+          "printable": false,
+          "instructionEn": "Listen. Put the things in the right place.",
+          "scene": "grid",
+          "landmarks": [
+            {
+              "id": "table",
+              "label": "table",
+              "emoji": "🍽️",
+              "x": 30,
+              "y": 60
+            },
+            {
+              "id": "bed",
+              "label": "bed",
+              "emoji": "🛏️",
+              "x": 75,
+              "y": 60
+            },
+            {
+              "id": "box",
+              "label": "box",
+              "emoji": "📦",
+              "x": 50,
+              "y": 85
+            }
+          ],
+          "objects": [
+            {
+              "id": "cat",
+              "label": "cat",
+              "emoji": "🐱"
+            },
+            {
+              "id": "ball",
+              "label": "ball",
+              "emoji": "⚽"
+            },
+            {
+              "id": "book",
+              "label": "book",
+              "emoji": "📘"
+            }
+          ],
+          "slots": [
+            {
+              "id": "on-table",
+              "x": 30,
+              "y": 45
+            },
+            {
+              "id": "under-table",
+              "x": 30,
+              "y": 72
+            },
+            {
+              "id": "on-bed",
+              "x": 75,
+              "y": 45
+            },
+            {
+              "id": "under-bed",
+              "x": 75,
+              "y": 72
+            },
+            {
+              "id": "in-box",
+              "x": 50,
+              "y": 85
+            }
+          ],
+          "tasks": [
+            {
+              "say": "Put the cat under the table.",
+              "objectId": "cat",
+              "slotId": "under-table"
+            },
+            {
+              "say": "Put the ball in the box.",
+              "objectId": "ball",
+              "slotId": "in-box"
+            },
+            {
+              "say": "Put the book on the bed.",
+              "objectId": "book",
+              "slotId": "on-bed"
+            }
+          ]
+        },
+        {
+          "id": "u01-l1-grammar",
+          "type": "grammarChoice",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Choose the right word.",
+          "items": [
+            {
+              "sentence": "The cat is ___ the table. 🐱⬇️",
+              "options": [
+                "in",
+                "on",
+                "under"
+              ],
+              "answer": "under"
+            },
+            {
+              "sentence": "The ball is ___ the box. ⚽📦",
+              "options": [
+                "in",
+                "on",
+                "under"
+              ],
+              "answer": "in"
+            },
+            {
+              "sentence": "The book is ___ the bed. 📘⬆️",
+              "options": [
+                "in",
+                "on",
+                "under"
+              ],
+              "answer": "on"
+            },
+            {
+              "sentence": "Where ___ the dog? It's on the sofa.",
+              "options": [
+                "is",
+                "are"
+              ],
+              "answer": "is"
+            }
+          ]
+        },
+        {
+          "id": "u01-l1-reading",
+          "type": "readingQuestions",
+          "homework": [
+            "parent"
+          ],
+          "printable": true,
+          "instructionEn": "Read about Sam's room. Answer the questions.",
+          "instructionTr": "Metni çocuğunuzla birlikte yüksek sesle okuyun. Sonra soruları sorun; çocuğunuz İngilizce cevap versin (\"It's on the bed.\" gibi). Yanlış olursa sorun değil, birlikte resme bakın.",
+          "text": "This is Sam's bedroom. The bed is big. Sam's cat is on the bed. Sam's ball is under the bed. His books are in a box. The box is under the table.",
+          "questions": [
+            {
+              "q": "Where is the cat?",
+              "options": [
+                "on the bed",
+                "under the bed"
+              ],
+              "answer": "on the bed"
+            },
+            {
+              "q": "Where is the ball?",
+              "options": [
+                "in the box",
+                "under the bed"
+              ],
+              "answer": "under the bed"
+            },
+            {
+              "q": "Where are the books?",
+              "options": [
+                "in a box",
+                "on the table"
+              ],
+              "answer": "in a box"
+            }
+          ]
+        },
+        {
+          "id": "u01-l1-write",
+          "type": "writing",
+          "homework": [
+            "parent"
+          ],
+          "printable": true,
+          "instructionEn": "Look at your room. Write two sentences.",
+          "instructionTr": "Çocuğunuzla odasına bakın. Bir eşyanın nerede olduğunu soran soruyu siz sorun (Where is your bag?). Çocuğunuz cevabı söylesin, sonra iki cümle yazsın. Yazım hatalarını düzeltmeden önce cümleyi sesli okutun.",
+          "prompt": "Where are your things? Write: My bag is on the chair.",
+          "model": "My bag is on the chair. My ball is under the bed.",
+          "lines": 3
+        }
+      ]
+    },
+    {
+      "id": "u01-l2",
+      "title": "Next to, behind, in front of, between",
+      "goals": [
+        "Say where things are with next to, behind, in front of and between",
+        "Name door and window",
+        "Ask and answer: Where is the dog? It's behind the door."
+      ],
+      "activities": [
+        {
+          "id": "u01-l2-words",
+          "type": "pictureMatch",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Listen and match the words and the pictures.",
+          "pairs": [
+            {
+              "word": "door",
+              "emoji": "🚪"
+            },
+            {
+              "word": "window",
+              "emoji": "🪟"
+            },
+            {
+              "word": "next to",
+              "emoji": "🐱🐶"
+            },
+            {
+              "word": "between",
+              "emoji": "🐶🐱🐶"
+            },
+            {
+              "word": "behind",
+              "emoji": "🙈"
+            },
+            {
+              "word": "in front of",
+              "emoji": "🧍🚪"
+            }
+          ]
+        },
+        {
+          "id": "u01-l2-map",
+          "type": "mapPrepositions",
+          "homework": [
+            "solo"
+          ],
+          "printable": false,
+          "instructionEn": "Listen. Put the animals in the right place.",
+          "scene": "grid",
+          "landmarks": [
+            {
+              "id": "door",
+              "label": "door",
+              "emoji": "🚪",
+              "x": 25,
+              "y": 55
+            },
+            {
+              "id": "sofa",
+              "label": "sofa",
+              "emoji": "🛋️",
+              "x": 60,
+              "y": 65
+            },
+            {
+              "id": "chair",
+              "label": "chair",
+              "emoji": "🪑",
+              "x": 85,
+              "y": 65
+            }
+          ],
+          "objects": [
+            {
+              "id": "dog",
+              "label": "dog",
+              "emoji": "🐶"
+            },
+            {
+              "id": "cat",
+              "label": "cat",
+              "emoji": "🐱"
+            },
+            {
+              "id": "mouse",
+              "label": "mouse",
+              "emoji": "🐭"
+            }
+          ],
+          "slots": [
+            {
+              "id": "behind-door",
+              "x": 18,
+              "y": 45
+            },
+            {
+              "id": "in-front-of-door",
+              "x": 25,
+              "y": 80
+            },
+            {
+              "id": "next-to-door",
+              "x": 40,
+              "y": 60
+            },
+            {
+              "id": "behind-sofa",
+              "x": 60,
+              "y": 50
+            },
+            {
+              "id": "between-sofa-chair",
+              "x": 73,
+              "y": 65
+            }
+          ],
+          "tasks": [
+            {
+              "say": "Put the dog behind the door.",
+              "objectId": "dog",
+              "slotId": "behind-door"
+            },
+            {
+              "say": "Put the cat between the sofa and the chair.",
+              "objectId": "cat",
+              "slotId": "between-sofa-chair"
+            },
+            {
+              "say": "Put the mouse in front of the door.",
+              "objectId": "mouse",
+              "slotId": "in-front-of-door"
+            }
+          ]
+        },
+        {
+          "id": "u01-l2-grammar",
+          "type": "grammarChoice",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Choose the right words.",
+          "items": [
+            {
+              "sentence": "The dog is ___ the door. 🐶🚪",
+              "options": [
+                "behind",
+                "between"
+              ],
+              "answer": "behind"
+            },
+            {
+              "sentence": "The cat is ___ the sofa and the chair.",
+              "options": [
+                "next to",
+                "between"
+              ],
+              "answer": "between"
+            },
+            {
+              "sentence": "The boy is ___ the window. 🧍🪟",
+              "options": [
+                "in front of",
+                "in"
+              ],
+              "answer": "in front of"
+            },
+            {
+              "sentence": "Where are the shoes? ___ next to the door.",
+              "options": [
+                "It's",
+                "They're"
+              ],
+              "answer": "They're"
+            }
+          ]
+        },
+        {
+          "id": "u01-l2-crossword",
+          "type": "crossword",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Look at the pictures. Write the words.",
+          "words": [
+            {
+              "word": "door",
+              "clue": "🚪"
+            },
+            {
+              "word": "window",
+              "clue": "🪟"
+            },
+            {
+              "word": "sofa",
+              "clue": "🛋️"
+            },
+            {
+              "word": "chair",
+              "clue": "🪑"
+            },
+            {
+              "word": "table",
+              "clue": "🍽️"
+            },
+            {
+              "word": "box",
+              "clue": "📦"
+            }
+          ]
+        },
+        {
+          "id": "u01-l2-reading",
+          "type": "readingQuestions",
+          "homework": [
+            "parent"
+          ],
+          "printable": true,
+          "instructionEn": "Read about the living room. Answer the questions.",
+          "instructionTr": "Metni birlikte okuyun. Her sorudan sonra çocuğunuz cevabı göstersin ve söylesin. \"between\" (arasında), \"behind\" (arkasında), \"in front of\" (önünde), \"next to\" (yanında) kelimelerine dikkat edin.",
+          "text": "This is the living room. There is a sofa next to the window. The dog is behind the sofa. A ball is between the sofa and the chair. Grandma is in front of the door. She has a cake!",
+          "glossary": [
+            {
+              "word": "grandma",
+              "tr": "büyükanne"
+            },
+            {
+              "word": "cake",
+              "tr": "pasta"
+            }
+          ],
+          "questions": [
+            {
+              "q": "Where is the sofa?",
+              "options": [
+                "next to the window",
+                "behind the door"
+              ],
+              "answer": "next to the window"
+            },
+            {
+              "q": "Where is the dog?",
+              "options": [
+                "behind the sofa",
+                "on the sofa"
+              ],
+              "answer": "behind the sofa"
+            },
+            {
+              "q": "Where is the ball?",
+              "options": [
+                "between the sofa and the chair",
+                "in front of the door"
+              ],
+              "answer": "between the sofa and the chair"
+            }
+          ]
+        },
+        {
+          "id": "u01-l2-write",
+          "type": "writing",
+          "homework": [
+            "parent"
+          ],
+          "printable": true,
+          "instructionEn": "Draw your living room. Write three sentences.",
+          "instructionTr": "Çocuğunuz oturma odasının resmini çizsin. Siz \"Where is the sofa?\" gibi sorular sorun; çocuğunuz next to, behind, between ile cevaplasın ve üç cümle yazsın.",
+          "prompt": "Draw your living room. Where are the things? Write three sentences.",
+          "model": "The sofa is next to the window. The table is in front of the sofa.",
+          "lines": 4
+        }
+      ]
+    },
+    {
+      "id": "u01-l3",
+      "title": "Where is it? Rooms in the house",
+      "goals": [
+        "Name rooms: kitchen, bedroom, bathroom, living room, garden",
+        "Ask and answer: Where is Mum? She's in the kitchen.",
+        "Use all seven position words in a review"
+      ],
+      "activities": [
+        {
+          "id": "u01-l3-rooms",
+          "type": "pictureMatch",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Listen and match the rooms and the pictures.",
+          "pairs": [
+            {
+              "word": "kitchen",
+              "emoji": "🍳"
+            },
+            {
+              "word": "bedroom",
+              "emoji": "🛏️"
+            },
+            {
+              "word": "bathroom",
+              "emoji": "🛁"
+            },
+            {
+              "word": "living room",
+              "emoji": "🛋️"
+            },
+            {
+              "word": "garden",
+              "emoji": "🌳"
+            }
+          ]
+        },
+        {
+          "id": "u01-l3-letters",
+          "type": "missingLetters",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Find the missing letters.",
+          "words": [
+            {
+              "word": "kitchen",
+              "hide": [
+                1,
+                4
+              ],
+              "emoji": "🍳"
+            },
+            {
+              "word": "bedroom",
+              "hide": [
+                3,
+                5
+              ],
+              "emoji": "🛏️"
+            },
+            {
+              "word": "bathroom",
+              "hide": [
+                2,
+                6
+              ],
+              "emoji": "🛁"
+            },
+            {
+              "word": "garden",
+              "hide": [
+                1,
+                4
+              ],
+              "emoji": "🌳"
+            },
+            {
+              "word": "window",
+              "hide": [
+                1,
+                4
+              ],
+              "emoji": "🪟"
+            }
+          ]
+        },
+        {
+          "id": "u01-l3-crossword",
+          "type": "crossword",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Look at the pictures. Write the rooms.",
+          "words": [
+            {
+              "word": "kitchen",
+              "clue": "🍳"
+            },
+            {
+              "word": "bedroom",
+              "clue": "🛏️"
+            },
+            {
+              "word": "bathroom",
+              "clue": "🛁"
+            },
+            {
+              "word": "garden",
+              "clue": "🌳"
+            }
+          ]
+        },
+        {
+          "id": "u01-l3-grammar",
+          "type": "grammarChoice",
+          "homework": [
+            "solo"
+          ],
+          "printable": true,
+          "instructionEn": "Choose the right words.",
+          "items": [
+            {
+              "sentence": "Where is Mum? She's ___ the kitchen. 🍳",
+              "options": [
+                "in",
+                "on"
+              ],
+              "answer": "in"
+            },
+            {
+              "sentence": "Where is Dad? ___ in the garden. 🌳",
+              "options": [
+                "He's",
+                "She's"
+              ],
+              "answer": "He's"
+            },
+            {
+              "sentence": "Where ___ the cats? They're in the bedroom.",
+              "options": [
+                "is",
+                "are"
+              ],
+              "answer": "are"
+            },
+            {
+              "sentence": "The bird is ___ the window. 🐦🪟",
+              "options": [
+                "next to",
+                "under"
+              ],
+              "answer": "next to"
+            },
+            {
+              "sentence": "The apple is ___ the two books. 📘🍎📘",
+              "options": [
+                "between",
+                "behind"
+              ],
+              "answer": "between"
+            }
+          ]
+        },
+        {
+          "id": "u01-l3-map",
+          "type": "mapPrepositions",
+          "homework": [
+            "solo"
+          ],
+          "printable": false,
+          "instructionEn": "Listen. Put the things in the right room.",
+          "scene": "grid",
+          "landmarks": [
+            {
+              "id": "kitchen",
+              "label": "kitchen",
+              "emoji": "🍳",
+              "x": 25,
+              "y": 25
+            },
+            {
+              "id": "bedroom",
+              "label": "bedroom",
+              "emoji": "🛏️",
+              "x": 75,
+              "y": 25
+            },
+            {
+              "id": "bathroom",
+              "label": "bathroom",
+              "emoji": "🛁",
+              "x": 25,
+              "y": 75
+            },
+            {
+              "id": "garden",
+              "label": "garden",
+              "emoji": "🌳",
+              "x": 75,
+              "y": 75
+            }
+          ],
+          "objects": [
+            {
+              "id": "apple",
+              "label": "apple",
+              "emoji": "🍎"
+            },
+            {
+              "id": "bag",
+              "label": "bag",
+              "emoji": "🎒"
+            },
+            {
+              "id": "fish",
+              "label": "fish",
+              "emoji": "🐟"
+            },
+            {
+              "id": "dog",
+              "label": "dog",
+              "emoji": "🐶"
+            }
+          ],
+          "slots": [
+            {
+              "id": "in-kitchen",
+              "x": 25,
+              "y": 35
+            },
+            {
+              "id": "in-bedroom",
+              "x": 75,
+              "y": 35
+            },
+            {
+              "id": "in-bathroom",
+              "x": 25,
+              "y": 85
+            },
+            {
+              "id": "in-garden",
+              "x": 75,
+              "y": 85
+            }
+          ],
+          "tasks": [
+            {
+              "say": "Put the apple in the kitchen.",
+              "objectId": "apple",
+              "slotId": "in-kitchen"
+            },
+            {
+              "say": "Put the bag in the bedroom.",
+              "objectId": "bag",
+              "slotId": "in-bedroom"
+            },
+            {
+              "say": "Put the fish in the bathroom.",
+              "objectId": "fish",
+              "slotId": "in-bathroom"
+            },
+            {
+              "say": "Put the dog in the garden.",
+              "objectId": "dog",
+              "slotId": "in-garden"
+            }
+          ]
+        },
+        {
+          "id": "u01-l3-reading",
+          "type": "readingQuestions",
+          "homework": [
+            "parent"
+          ],
+          "printable": true,
+          "instructionEn": "Read about Anna's house. Answer the questions.",
+          "instructionTr": "Bu ünitenin tekrar okumasıdır. Metni birlikte okuyun, sonra soruları sorun. Çocuğunuz evinizde de aynı soruları cevaplayabilir: \"Where is the TV?\" gibi.",
+          "text": "Anna lives in a small house. Her mum is in the kitchen. Her dad is in the garden with the dog. Anna is in her bedroom. Her cat is under the bed and her bag is on the chair. Where is Anna's brother? He's behind the door!",
+          "questions": [
+            {
+              "q": "Where is Anna's mum?",
+              "options": [
+                "in the kitchen",
+                "in the garden"
+              ],
+              "answer": "in the kitchen"
+            },
+            {
+              "q": "Where is the dog?",
+              "options": [
+                "in the bedroom",
+                "in the garden"
+              ],
+              "answer": "in the garden"
+            },
+            {
+              "q": "Where is the cat?",
+              "options": [
+                "under the bed",
+                "on the chair"
+              ],
+              "answer": "under the bed"
+            },
+            {
+              "q": "Where is Anna's brother?",
+              "options": [
+                "behind the door",
+                "in front of the door"
+              ],
+              "answer": "behind the door"
+            }
+          ]
+        },
+        {
+          "id": "u01-l3-write",
+          "type": "writing",
+          "homework": [
+            "parent"
+          ],
+          "printable": true,
+          "instructionEn": "Write about your house.",
+          "instructionTr": "Evinizdeki odaları birlikte gezin. Çocuğunuz her odada bir eşyanın yerini söylesin, sonra en az dört cümle yazsın. Bu, ünitenin büyük yazma görevidir; yazdığı sayfayı derse getirsin.",
+          "prompt": "Write about your house. Where are the people and things?",
+          "model": "My mum is in the kitchen. My ball is in the garden. My books are on the table.",
+          "lines": 6
+        }
+      ]
+    }
+  ]
+}

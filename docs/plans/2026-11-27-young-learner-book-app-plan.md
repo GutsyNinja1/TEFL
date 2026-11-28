@@ -89,8 +89,8 @@ docs/specs/, docs/plans/
 
 Content requirements: The book outline lists about 12 Starters units in Starters order (e.g. hello & numbers, colours, school things, toys, my family, animals, body & face, clothes, food, my house, **where things are**, the park & sport) plus a 4-unit "Book 2 (Movers)" sketch with `ready: false`. Unit 1 written in full = `u01-where-things-are`: prepositions `in, on, under, next to, between, behind, in front of`; rooms/furniture from the Starters list (kitchen, bedroom, bathroom, living room, garden, table, chair, bed, sofa, box, door, window); question form `Where is the …? It's under the …`. 3 lessons, each with ≥5 activities mixing at least 4 types, each lesson with ≥2 `solo` and ≥1 `parent` activity, a `printable` reading or writing. Every word used must be on the Starters list (stretch words allowed only in `readingQuestions` with a glossary). `ready: false` until images exist.
 
-- [ ] Step 1: Write failing test: `every unit file in content/ loads`; `unit 1 has 3 lessons each with ≥2 solo and ≥1 parent activities`; `book.json lists every unit file`.
-- [ ] Step 2: Run → FAIL. Step 3: Write the content. Step 4: Run → PASS. Commit `content: book outline and unit 1`.
+- [x] Step 1: Write failing test: `every unit file in content/ loads`; `unit 1 has 3 lessons each with ≥2 solo and ≥1 parent activities`; `book.json lists every unit file`.
+- [x] Step 2: Run → FAIL. Step 3: Write the content. Step 4: Run → PASS. Commit `content: book outline and unit 1`.
 
 ### Task 3: Activity framework, audio, once-only results
 

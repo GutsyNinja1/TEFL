@@ -1,0 +1,10 @@
+{
+  "id": "book2",
+  "title": "Book 2 (Movers) — sketch",
+  "units": [
+    { "id": "b2-u01-my-town", "title": "My town: places and directions", "order": 1, "ready": false },
+    { "id": "b2-u02-every-day", "title": "Every day: times and routines", "order": 2, "ready": false },
+    { "id": "b2-u03-weather-and-seasons", "title": "Weather and seasons", "order": 3, "ready": false },
+    { "id": "b2-u04-yesterday", "title": "Yesterday: was, were and past words", "order": 4, "ready": false }
+  ]
+}
