@@ -82,6 +82,21 @@ export const ReadingQuestionsSchema = z.object({
     .min(1),
 });
 
+export const CrosswordSchema = z.object({
+  ...activityBase,
+  type: z.literal('crossword'),
+  /** `clue` is the emoji placeholder; `image` replaces it once the ChatGPT picture exists. */
+  words: z
+    .array(
+      z.object({
+        word: z.string().regex(/^[A-Za-z]+$/, 'crossword words are single words of letters only'),
+        clue: z.string().min(1),
+        image: z.string().min(1).optional(),
+      }),
+    )
+    .min(2),
+});
+
 const MapPrepositionsObject = z.object({
   ...activityBase,
   type: z.literal('mapPrepositions'),
@@ -115,7 +130,7 @@ export const ActivitySchema = z.discriminatedUnion('type', [
   MapPrepositionsObject,
   GrammarChoiceSchema,
   ReadingQuestionsSchema,
-  activityOf('crossword'),
+  CrosswordSchema,
   activityOf('writing'),
 ]);
 export type Activity = z.infer<typeof ActivitySchema>;

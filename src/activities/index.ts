@@ -11,3 +11,5 @@ import { GrammarChoice } from './GrammarChoice';
 import { ReadingQuestions } from './ReadingQuestions';
 registerActivity('grammarChoice', GrammarChoice);
 registerActivity('readingQuestions', ReadingQuestions);
+import { Crossword } from './crossword/Crossword';
+registerActivity('crossword', Crossword);

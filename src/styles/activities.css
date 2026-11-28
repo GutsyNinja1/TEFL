@@ -46,3 +46,15 @@
 .reading__question p { font-size: 1.3rem; margin: 0.5rem 0; }
 .reading__input { width: 100%; max-width: 24em; font-size: 1.3rem; padding: 0 0.75rem; }
 .answer-line { border-bottom: 1.5px solid #333; height: 2.2rem; margin-bottom: 0.75rem; }
+
+/* Crossword */
+.crossword { display: grid; gap: 1rem; justify-items: start; }
+.crossword__grid { border-collapse: collapse; }
+.crossword__cell { width: 48px; height: 48px; padding: 0; position: relative; }
+.crossword__cell--letter { border: 2px solid #333; background: #fff; }
+.crossword__number { position: absolute; top: 1px; left: 3px; font-size: 0.7rem; line-height: 1; }
+.crossword__input { width: 100%; height: 100%; border: 0; text-align: center; font-size: 1.5rem; text-transform: lowercase; background: transparent; }
+.crossword__clues { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.crossword__clue { display: flex; align-items: center; gap: 0.5rem; }
+.crossword__picture { font-size: 2.5rem; }
+.crossword__picture:is(img) { width: 64px; height: 64px; object-fit: contain; }

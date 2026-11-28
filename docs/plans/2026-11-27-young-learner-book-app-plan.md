@@ -131,8 +131,8 @@ Schemas: `grammarChoice { items: {sentence with "___", options: string[], answer
 
 `layoutCrossword(words: {word, clue}[]): { grid: (string|null)[][], placements: {word, row, col, dir:'across'|'down', number}[] }`. Algorithm: sort longest first, place the first across at the centre, then for each word try every crossing with letters already placed (both directions). Accept the first position with no conflicting letters and no side-adjacent touching. Skip words that can't be placed and return them in `unplaced`. Trim empty rows/cols. Clues are emoji/pictures in solo mode.
 
-- [ ] Tests: `places all of ['cat','table','bed','box'] with every crossing letter matching`; `no two words touch side by side except at crossings`; `returns unplaced words instead of throwing`; component `typing correct letters completes and reports`.
-- [ ] FAIL → implement → PASS → commit.
+- [x] Tests: `places all of ['cat','table','bed','box'] with every crossing letter matching`; `no two words touch side by side except at crossings`; `returns unplaced words instead of throwing`; component `typing correct letters completes and reports`.
+- [x] FAIL → implement → PASS → commit.
 
 ### Task 8: WritingTask
 

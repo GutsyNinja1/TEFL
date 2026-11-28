@@ -89,6 +89,10 @@ test('rejects duplicate activity ids within a unit', () => {
         homework: ['solo'],
         instructionEn: 'Do the crossword.',
         printable: true,
+        words: [
+          { word: 'cat', clue: '🐱' },
+          { word: 'table', clue: '🍽️' },
+        ],
       },
     ],
   });

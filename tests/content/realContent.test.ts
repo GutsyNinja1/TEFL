@@ -55,3 +55,15 @@ describe('real content', () => {
     expect(book2.units.every((u) => !u.ready)).toBe(true);
   });
 });
+
+describe('real content crosswords', () => {
+  it('every crossword in the book lays out with no unplaced words', async () => {
+    const { layoutCrossword } = await import('../../src/activities/crossword/layout');
+    for (const f of unitFiles) {
+      const unit = loadUnit(readJson(join(unitsDir, f)));
+      for (const lesson of unit.lessons)
+        for (const a of lesson.activities)
+          if (a.type === 'crossword') expect(layoutCrossword(a.words).unplaced, a.id).toEqual([]);
+    }
+  });
+});
