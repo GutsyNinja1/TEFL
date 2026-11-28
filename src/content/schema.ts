@@ -19,9 +19,41 @@ const activityBase = {
 const activityOf = <T extends string>(type: T) =>
   z.object({ ...activityBase, type: z.literal(type) }).passthrough();
 
+/** A picture is a ChatGPT image path, or an emoji placeholder until images exist. */
+const picture = { image: z.string().min(1).optional(), emoji: z.string().min(1).optional() };
+const hasPicture = (p: { image?: string; emoji?: string }) => Boolean(p.image || p.emoji);
+
+export const PictureMatchSchema = z.object({
+  ...activityBase,
+  type: z.literal('pictureMatch'),
+  pairs: z
+    .array(
+      z.object({ word: z.string().min(1), ...picture }).refine(hasPicture, {
+        message: 'each pair needs an image or an emoji',
+      }),
+    )
+    .min(1),
+});
+
+export const MissingLettersSchema = z.object({
+  ...activityBase,
+  type: z.literal('missingLetters'),
+  words: z
+    .array(
+      z
+        .object({ word: z.string().min(1), hide: z.array(z.number().int().min(0)).min(1), ...picture })
+        .refine(hasPicture, { message: 'each word needs an image or an emoji' })
+        .refine((w) => w.hide.every((i) => i < w.word.length && w.word[i] !== ' '), {
+          message: 'hide index must point at a letter inside the word',
+          path: ['hide'],
+        }),
+    )
+    .min(1),
+});
+
 export const ActivitySchema = z.discriminatedUnion('type', [
-  activityOf('pictureMatch'),
-  activityOf('missingLetters'),
+  PictureMatchSchema,
+  MissingLettersSchema,
   activityOf('mapPrepositions'),
   activityOf('grammarChoice'),
   activityOf('readingQuestions'),

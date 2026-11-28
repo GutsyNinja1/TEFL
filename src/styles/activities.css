@@ -1,0 +1,22 @@
+/* Big tap targets for 7–10 year olds on tablets. */
+.tap-target {
+  min-width: 64px;
+  min-height: 64px;
+  font-size: 1.5rem;
+  border-radius: 16px;
+  touch-action: manipulation;
+}
+.tap-target.is-selected { outline: 4px solid #f5a623; }
+.tap-target:disabled { opacity: 0.45; }
+
+.picture-match { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.picture-match__words, .picture-match__pictures { display: flex; flex-direction: column; gap: 0.75rem; }
+.picture-match__picture { font-size: 2.5rem; }
+.picture-match__picture img, img.picture-match__picture { width: 96px; height: 96px; object-fit: contain; }
+
+.missing-letters ol { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.missing-letters__word { display: flex; align-items: center; gap: 1rem; }
+.missing-letters__picture { font-size: 2.5rem; }
+.missing-letters__letters { display: flex; gap: 0.25rem; font-size: 2rem; }
+.missing-letters__input { width: 64px; text-align: center; text-transform: lowercase; }
+.missing-letters--print .missing-letters__blanks { font-size: 1.75rem; letter-spacing: 0.4em; font-family: monospace; }

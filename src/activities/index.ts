@@ -1,0 +1,7 @@
+// Registers every built activity type. Import once at app start (and in tests).
+import { registerActivity } from './registry';
+import { PictureMatch } from './PictureMatch';
+import { MissingLetters } from './MissingLetters';
+
+registerActivity('pictureMatch', PictureMatch);
+registerActivity('missingLetters', MissingLetters);

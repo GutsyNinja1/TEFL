@@ -110,8 +110,8 @@ Content requirements: The book outline lists about 12 Starters units in Starters
 
 Schemas (add to `schema.ts`): `pictureMatch { pairs: {word, image|emoji}[] }`, `missingLetters { words: {word, hide: number[], image|emoji}[] }`. Big tap targets (≥64px), tap-to-select then tap-to-match (no drag needed).
 
-- [ ] Tests: `pictureMatch reports correct/total and the mismatched words`; `missingLetters accepts letters case-insensitively and lists wrong words in mistakes`; `print mode renders blanks with no interactivity`.
-- [ ] FAIL → implement → PASS → commit.
+- [x] Tests: `pictureMatch reports correct/total and the mismatched words`; `missingLetters accepts letters case-insensitively and lists wrong words in mistakes`; `print mode renders blanks with no interactivity`.
+- [x] FAIL → implement → PASS → commit.
 
 ### Task 5: MapPrepositions
 

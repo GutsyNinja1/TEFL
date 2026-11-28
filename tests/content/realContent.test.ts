@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { loadBook, loadUnit } from '../../src/content/loader';

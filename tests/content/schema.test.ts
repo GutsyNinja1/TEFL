@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { loadUnit, loadBook, ContentError } from '../../src/content/loader';
 
 function minimalUnit(overrides: Record<string, unknown> = {}) {
@@ -20,6 +21,7 @@ function minimalUnit(overrides: Record<string, unknown> = {}) {
             homework: ['solo'],
             instructionEn: 'Match the words and pictures.',
             printable: true,
+            pairs: [{ word: 'bed', emoji: '🛏️' }],
           },
           {
             id: 'a2',
@@ -29,7 +31,7 @@ function minimalUnit(overrides: Record<string, unknown> = {}) {
             instructionTr: 'Çocuğunuzla odasını anlatan iki cümle yazın.',
             printable: true,
           },
-        ],
+        ] as Record<string, unknown>[],
       },
     ],
     ...overrides,
@@ -105,4 +107,20 @@ test('loadBook rejects a unit without an id', () => {
   expect(() => loadBook({ id: 'book1', title: 'Book 1', units: [{ title: 'x', order: 1, ready: true }] })).toThrow(
     ContentError,
   );
+});
+
+test('rejects a pictureMatch pair with neither image nor emoji', () => {
+  const u = withActivity({
+    id: 'pm-bad', type: 'pictureMatch', homework: [], instructionEn: 'Match.', printable: true,
+    pairs: [{ word: 'cat' }],
+  });
+  expect(() => loadUnit(u)).toThrow(ContentError);
+});
+
+test('rejects missingLetters hide index outside the word', () => {
+  const u = withActivity({
+    id: 'ml-bad', type: 'missingLetters', homework: [], instructionEn: 'Find.', printable: true,
+    words: [{ word: 'bed', hide: [3], emoji: '🛏️' }],
+  });
+  expect(() => loadUnit(u)).toThrow(/ml-bad|hide/);
 });
