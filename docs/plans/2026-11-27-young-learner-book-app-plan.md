@@ -103,8 +103,8 @@ Content requirements: The book outline lists about 12 Starters units in Starters
 - `ActivityHost({ activity, mode, onResult(r: ActivityResult) })`: shows the instruction (English + 🔊 in solo/lesson, Turkish block in parent), and calls `onResult` **at most once**.
 - `speechAvailable(): boolean`, `speak(text: string): void` (en-GB voice, rate 0.85; no-op when unavailable).
 
-- [ ] Step 1: Failing tests: `onResult fires once when complete is triggered twice quickly`; `hides speaker button when speechSynthesis is undefined`; `parent mode shows instructionTr`; `unknown type renders a friendly fallback`.
-- [ ] Step 2: FAIL. Step 3: Implement. Step 4: PASS. Commit.
+- [x] Step 1: Failing tests: `onResult fires once when complete is triggered twice quickly`; `hides speaker button when speechSynthesis is undefined`; `parent mode shows instructionTr`; `unknown type renders a friendly fallback`.
+- [x] Step 2: FAIL. Step 3: Implement. Step 4: PASS. Commit.
 
 ### Task 4: PictureMatch and MissingLetters
 
