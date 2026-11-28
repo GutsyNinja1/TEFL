@@ -75,11 +75,11 @@ docs/specs/, docs/plans/
 - `LessonSchema { id, title, goals: string[], activities: Activity[] }`, `UnitSchema { id, book: 1|2, order: number, title, theme, ready: boolean, lessons: Lesson[] }`, `BookSchema { id, title, units: {id, title, order, ready}[] }`
 - `loadUnit(json: unknown): Unit` (throws `ContentError` with the unit id + zod path), `loadBook(json: unknown): Book`
 
-- [ ] Step 1: Scaffold Vite Preact TS app; add vitest + jsdom; `npm test` runs.
-- [ ] Step 2: Write failing tests: `accepts a valid minimal unit`; `rejects parent homework without instructionTr` (error message contains the activity id); `rejects unknown activity type`; `rejects duplicate activity ids within a unit`.
-- [ ] Step 3: Run → FAIL (module missing).
-- [ ] Step 4: Implement schemas + loader (`superRefine` for the instructionTr and duplicate-id rules).
-- [ ] Step 5: Run `npm test` → PASS. Commit `feat: content schema and loader`.
+- [x] Step 1: Scaffold Vite Preact TS app; add vitest + jsdom; `npm test` runs.
+- [x] Step 2: Write failing tests: `accepts a valid minimal unit`; `rejects parent homework without instructionTr` (error message contains the activity id); `rejects unknown activity type`; `rejects duplicate activity ids within a unit`.
+- [x] Step 3: Run → FAIL (module missing).
+- [x] Step 4: Implement schemas + loader (`superRefine` for the instructionTr and duplicate-id rules).
+- [x] Step 5: Run `npm test` → PASS. Commit `feat: content schema and loader`.
 
 ### Task 2: Book outline and Unit 1 "Where things are"
 
