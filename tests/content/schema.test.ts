@@ -58,6 +58,7 @@ test('rejects parent homework without instructionTr', () => {
     homework: ['solo', 'parent'],
     instructionEn: 'Choose the right word.',
     printable: false,
+    items: [{ sentence: 'The cat is ___ the box.', options: ['in', 'on'], answer: 'in' }],
   });
   expect(() => loadUnit(bad)).toThrow(ContentError);
   expect(() => loadUnit(bad)).toThrow(/a-parent-missing-tr/);

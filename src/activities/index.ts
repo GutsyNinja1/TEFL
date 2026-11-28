@@ -7,3 +7,7 @@ registerActivity('pictureMatch', PictureMatch);
 registerActivity('missingLetters', MissingLetters);
 import { MapPrepositions } from './MapPrepositions';
 registerActivity('mapPrepositions', MapPrepositions);
+import { GrammarChoice } from './GrammarChoice';
+import { ReadingQuestions } from './ReadingQuestions';
+registerActivity('grammarChoice', GrammarChoice);
+registerActivity('readingQuestions', ReadingQuestions);

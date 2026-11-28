@@ -51,6 +51,37 @@ export const MissingLettersSchema = z.object({
     .min(1),
 });
 
+export const GrammarChoiceSchema = z.object({
+  ...activityBase,
+  type: z.literal('grammarChoice'),
+  items: z
+    .array(
+      z
+        .object({ sentence: z.string().min(1), options: z.array(z.string().min(1)).min(2), answer: z.string().min(1) })
+        .refine((i) => i.sentence.includes('___'), { message: 'sentence needs a "___" blank', path: ['sentence'] })
+        .refine((i) => i.options.includes(i.answer), { message: 'answer must be one of the options', path: ['answer'] }),
+    )
+    .min(1),
+});
+
+export const ReadingQuestionsSchema = z.object({
+  ...activityBase,
+  type: z.literal('readingQuestions'),
+  text: z.string().min(1),
+  /** Harder words with their Turkish meaning, shown under the text. */
+  glossary: z.array(z.object({ word: z.string().min(1), tr: z.string().min(1) })).optional(),
+  questions: z
+    .array(
+      z
+        .object({ q: z.string().min(1), options: z.array(z.string().min(1)).min(2).optional(), answer: z.string().min(1) })
+        .refine((q) => !q.options || q.options.includes(q.answer), {
+          message: 'answer must be one of the options',
+          path: ['answer'],
+        }),
+    )
+    .min(1),
+});
+
 const MapPrepositionsObject = z.object({
   ...activityBase,
   type: z.literal('mapPrepositions'),
@@ -82,8 +113,8 @@ export const ActivitySchema = z.discriminatedUnion('type', [
   PictureMatchSchema,
   MissingLettersSchema,
   MapPrepositionsObject,
-  activityOf('grammarChoice'),
-  activityOf('readingQuestions'),
+  GrammarChoiceSchema,
+  ReadingQuestionsSchema,
   activityOf('crossword'),
   activityOf('writing'),
 ]);

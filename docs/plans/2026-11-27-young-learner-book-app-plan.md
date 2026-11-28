@@ -124,8 +124,8 @@ Schema: `mapPrepositions { scene: string (image or 'grid'), objects: {id, label,
 
 Schemas: `grammarChoice { items: {sentence with "___", options: string[], answer}[] }`; `readingQuestions { text, glossary?: {word, tr}[], questions: {q, options?, answer}[] }`. ReadingQuestions in `print` mode renders the full text + lines for answers.
 
-- [ ] Tests: `grammarChoice scores and records the wrong sentence`; `readingQuestions shows glossary words in Turkish`; `print mode lays out text and answer lines`.
-- [ ] FAIL → implement → PASS → commit.
+- [x] Tests: `grammarChoice scores and records the wrong sentence`; `readingQuestions shows glossary words in Turkish`; `print mode lays out text and answer lines`.
+- [x] FAIL → implement → PASS → commit.
 
 ### Task 7: Crossword
 
