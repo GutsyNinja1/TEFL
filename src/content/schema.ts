@@ -51,10 +51,37 @@ export const MissingLettersSchema = z.object({
     .min(1),
 });
 
+const MapPrepositionsObject = z.object({
+  ...activityBase,
+  type: z.literal('mapPrepositions'),
+  /** An image path for the scene, or 'grid' for a plain grid with emoji landmarks. */
+  scene: z.string().min(1),
+  /** Fixed things drawn on the scene (table, bed…); percent positions. */
+  landmarks: z
+    .array(z.object({ id: z.string().min(1), label: z.string().min(1), emoji: z.string().min(1), x: z.number(), y: z.number() }))
+    .optional(),
+  objects: z.array(z.object({ id: z.string().min(1), label: z.string().min(1), emoji: z.string().min(1) })).min(1),
+  /** Drop places; x/y are percent of the scene. */
+  slots: z.array(z.object({ id: z.string().min(1), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).min(1),
+  tasks: z.array(z.object({ say: z.string().min(1), objectId: z.string().min(1), slotId: z.string().min(1) })).min(1),
+});
+
+type MapRefs = Pick<z.infer<typeof MapPrepositionsObject>, 'objects' | 'slots' | 'tasks'>;
+/** Task sentences whose object or slot does not exist in the activity. */
+const badMapTasks = (a: MapRefs) =>
+  a.tasks.filter((t) => !a.objects.some((o) => o.id === t.objectId) || !a.slots.some((s) => s.id === t.slotId));
+
+/** Standalone schema (with reference checks). Inside a unit the same check runs in UnitSchema's superRefine. */
+export const MapPrepositionsSchema = MapPrepositionsObject.superRefine((a, ctx) => {
+  for (const t of badMapTasks(a)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['tasks'], message: `task "${t.say}" names an unknown object or slot` });
+  }
+});
+
 export const ActivitySchema = z.discriminatedUnion('type', [
   PictureMatchSchema,
   MissingLettersSchema,
-  activityOf('mapPrepositions'),
+  MapPrepositionsObject,
   activityOf('grammarChoice'),
   activityOf('readingQuestions'),
   activityOf('crossword'),
@@ -99,6 +126,15 @@ export const UnitSchema = z
             path: [...path, 'id'],
             message: `duplicate activity id "${a.id}"`,
           });
+        }
+        if (a.type === 'mapPrepositions') {
+          for (const t of badMapTasks(a)) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: [...path, 'tasks'],
+              message: `activity "${a.id}": task "${t.say}" names an unknown object or slot`,
+            });
+          }
         }
         seen.add(a.id);
       });

@@ -5,3 +5,5 @@ import { MissingLetters } from './MissingLetters';
 
 registerActivity('pictureMatch', PictureMatch);
 registerActivity('missingLetters', MissingLetters);
+import { MapPrepositions } from './MapPrepositions';
+registerActivity('mapPrepositions', MapPrepositions);

@@ -117,8 +117,8 @@ Schemas (add to `schema.ts`): `pictureMatch { pairs: {word, image|emoji}[] }`, `
 
 Schema: `mapPrepositions { scene: string (image or 'grid'), objects: {id, label, emoji}, slots: {id, x, y}, tasks: {say: string, objectId, slotId}[] }`. The child hears "Put the cat under the table" and moves the object by drag **or** tap-object-then-tap-place (tap is the fallback for tablets).
 
-- [ ] Tests: `tap-tap placement into the correct slot counts as correct`; `wrong slot adds the task sentence to mistakes`; `each task is spoken via speak()`.
-- [ ] FAIL → implement → PASS → commit.
+- [x] Tests: `tap-tap placement into the correct slot counts as correct`; `wrong slot adds the task sentence to mistakes`; `each task is spoken via speak()`.
+- [x] FAIL → implement → PASS → commit.
 
 ### Task 6: GrammarChoice and ReadingQuestions
 
