@@ -50,4 +50,8 @@ export interface ProgressStore {
   resultsFor(studentId: string): Promise<StoredResult[]>;
   /** Results not yet sent to the server (all of them, for the local-only store). */
   pendingSync(): StoredResult[];
+  /** Online stores only: email the teacher a login link. */
+  signIn?(email: string): Promise<void>;
+  /** Online stores only: log the teacher out on this device. */
+  signOut?(): Promise<void>;
 }
