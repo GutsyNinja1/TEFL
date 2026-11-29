@@ -149,8 +149,8 @@ Schema: `writing { prompt, model?: string, lines: number }`. Lesson/print: promp
 - `interface ProgressStore { listStudents(): Promise<Student[]> (sorted by firstName, tr locale); addStudent(firstName, grade): Promise<Student>; placeStudent(id, unitId, lessonId); addNote(id, text); assign(studentId, lessonId, activityIds): Promise<Assignment>; getAssignmentByCode(code): Promise<{student: Pick<Student,'firstName'|'grade'>, assignment} | null>; recordResult(assignmentId, r: ActivityResult): Promise<void>; resultsFor(studentId): Promise<ActivityResult[]>; pendingSync(): ActivityResult[] }`
 - `linkCode`: 6 chars from `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (no lookalikes).
 
-- [ ] Tests: `students sort Turkish-aware: [Duru, Enver Efe, Eymen, Hüseyin Efe, Kerem, Yusuf Mert, Zümra]`; `recordResult twice with same activityId+at stores once`; `results recorded offline appear in pendingSync`; `getAssignmentByCode returns null for unknown code`.
-- [ ] FAIL → implement `LocalProgressStore` (localStorage, try/catch) → PASS → commit.
+- [x] Tests: `students sort Turkish-aware: [Duru, Enver Efe, Eymen, Hüseyin Efe, Kerem, Yusuf Mert, Zümra]`; `recordResult twice with same activityId+at stores once`; `results recorded offline appear in pendingSync`; `getAssignmentByCode returns null for unknown code`.
+- [x] FAIL → implement `LocalProgressStore` (localStorage, try/catch) → PASS → commit.
 
 ### Task 10: Teacher view
 
