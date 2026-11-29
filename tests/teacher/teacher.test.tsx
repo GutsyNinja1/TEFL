@@ -120,4 +120,12 @@ describe('Teacher view', () => {
     expect(await screen.findByText(/teacher login/i)).toBeTruthy();
     expect(screen.queryByText('secret list')).toBeNull();
   });
+  it('student book links to the print page for the current lesson', async () => {
+    const store = new LocalProgressStore(null);
+    const s = await store.addStudent('Zümra', 3);
+    await store.placeStudent(s.id, 'u01-where-things-are', 'u01-l2');
+    render(<StudentBook store={store} studentId={s.id} units={units} onBack={() => {}} onRunLesson={() => {}} />);
+    const link = await screen.findByRole('link', { name: /print/i });
+    expect(link.getAttribute('href')).toBe('#/print/u01-where-things-are/u01-l2');
+  });
 });

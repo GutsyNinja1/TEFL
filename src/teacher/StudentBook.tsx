@@ -95,6 +95,9 @@ export function StudentBook({ store, studentId, units, onBack, onRunLesson }: Pr
           {unit && lesson ? `Unit ${unit.order}: ${unit.title} · Lesson: ${lesson.title}` : 'Not placed yet'}
         </p>
         {lesson ? <button type="button" class="tap-target" onClick={() => onRunLesson(lesson)}>▶️ Run lesson</button> : null}
+        {unit && lesson ? (
+          <a class="student-book__print" href={`#/print/${encodeURIComponent(unit.id)}/${encodeURIComponent(lesson.id)}`}>🖨️ Print pages</a>
+        ) : null}
         <div class="student-book__place">
           <label>Place at{' '}
             <select value={placeAt} onChange={e => setPlaceAt((e.target as HTMLSelectElement).value)}>

@@ -170,7 +170,7 @@ Route `#/k/<code>`. KidLink saves the code on the device. KidHome greets by firs
 
 `#/print/<unitId>/<lessonId>`: renders all `printable` activities in `print` mode with A4 print CSS (`@page { size: A4; margin: 15mm }`), the child's name line, and a "Yazdır / Print" button calling `window.print()`.
 
-- [ ] Tests: `only printable activities render`; `no buttons except the print button`. FAIL → implement → PASS → commit.
+- [x] Tests: `only printable activities render`; `no buttons except the print button`. FAIL → implement → PASS → commit.
 
 ### Task 13: PWA, offline, deploy
 

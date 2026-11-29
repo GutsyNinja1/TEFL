@@ -3,6 +3,8 @@ import type { Unit } from '../content/schema';
 import type { ProgressStore } from '../store/types';
 import { TeacherApp } from '../teacher/TeacherApp';
 import { KidApp } from '../kid/KidLink';
+import { TeacherGate } from '../teacher/Login';
+import { PrintView } from '../teacher/PrintView';
 import { parseRoute, type Route } from './router';
 
 type Props = { store: ProgressStore; units: Unit[] };
@@ -15,7 +17,13 @@ export function App({ store, units }: Props) {
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  return route.kind === 'kid'
-    ? <KidApp store={store} units={units} code={route.code} />
-    : <TeacherApp store={store} units={units} />;
+  if (route.kind === 'kid') return <KidApp store={store} units={units} code={route.code} />;
+  if (route.kind === 'print') {
+    return (
+      <TeacherGate store={store}>
+        <PrintView units={units} unitId={route.unitId} lessonId={route.lessonId} />
+      </TeacherGate>
+    );
+  }
+  return <TeacherApp store={store} units={units} />;
 }

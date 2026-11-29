@@ -1,0 +1,14 @@
+.print-page { max-width: 180mm; margin: 0 auto; padding: 1rem; font-family: inherit; color: #000; background: #fff; }
+.print-page__toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.print-page__header h1 { font-size: 1.4rem; margin: 0 0 0.5rem; }
+.print-page__name { font-size: 1.2rem; display: flex; align-items: flex-end; gap: 0.5rem; }
+.print-page__name-line { display: inline-block; flex: 1; border-bottom: 1px solid #000; height: 1.4em; }
+.print-page .activity { break-inside: avoid; page-break-inside: avoid; margin: 1.5rem 0; }
+
+@page { size: A4; margin: 15mm; }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-page { max-width: none; padding: 0; }
+  body { background: #fff; }
+}
