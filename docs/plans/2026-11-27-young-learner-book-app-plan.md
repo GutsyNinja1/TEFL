@@ -163,8 +163,8 @@ Screens: StudentList (names → tap), StudentBook (current unit/lesson, notes, l
 
 Route `#/k/<code>`. KidLink saves the code on the device. KidHome greets by first name and shows assigned activities as big cards, marked 🧒 alone or 👨‍👩‍👧 with a grown-up. PracticeRunner runs them in `solo`/`parent` mode, shows a star per finished activity, and records results. For grade 3–4 children, fewer stickers and the same flow (the style variant is a CSS class from `student.grade`).
 
-- [ ] Tests: `unknown code shows "Mr. Isaac'a sor / Ask Mr. Isaac" screen`; `finishing an activity records a result and shows a star`; `parent cards show Turkish instructions`.
-- [ ] FAIL → implement → PASS → commit.
+- [x] Tests: `unknown code shows "Mr. Isaac'a sor / Ask Mr. Isaac" screen`; `finishing an activity records a result and shows a star`; `parent cards show Turkish instructions`.
+- [x] FAIL → implement → PASS → commit.
 
 ### Task 12: Print view
 

@@ -1,0 +1,20 @@
+/* Kid view: a tablet at home. Big, colourful, mostly icons. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kid { min-height: 100vh; padding: 1.5rem; font-family: system-ui, sans-serif; font-size: 1.4rem; background: #fff8e7; }
+.kid--older { background: #f2f6fb; font-size: 1.25rem; }
+.kid__hello { font-size: 2.4rem; margin: 0 0 1rem; }
+.kid__cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.kid__card { position: relative; width: 100%; min-height: 140px; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1rem; border: 3px solid #ffd166; border-radius: 20px; background: #fff; text-align: left; font-size: 1.2rem; cursor: pointer; }
+.kid__card--parent { border-color: #8ecae6; }
+.kid--older .kid__card { border-width: 2px; border-radius: 12px; }
+.kid__card-who { font-size: 2.6rem; }
+.kid__card-tr { font-size: 1rem; color: #305070; }
+.kid__card-star { position: absolute; top: 0.5rem; right: 0.75rem; font-size: 2.2rem; }
+.kid__home { margin-bottom: 1rem; }
+.kid__star { text-align: center; margin-top: 3rem; }
+.kid__star-big { font-size: 8rem; margin: 0; }
+.kid--older .kid__star-big { font-size: 5rem; }
+.kid__all-done { font-size: 1.8rem; text-align: center; }
+.kid__ask { max-width: 420px; margin: 20vh auto 0; text-align: center; padding: 2rem; border-radius: 24px; background: #fff; border: 3px solid #ffd166; }
+.kid__ask-face { font-size: 5rem; margin: 0; }
+.kid__ask-tr, .kid__ask-en { font-size: 2rem; margin: 0.5rem 0; }
