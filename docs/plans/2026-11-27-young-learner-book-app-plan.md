@@ -176,7 +176,8 @@ Route `#/k/<code>`. KidLink saves the code on the device. KidHome greets by firs
 
 vite-plugin-pwa (autoUpdate, precache app shell + content + images, manifest name "Mr. Isaac's English Book", icons placeholder). `.github/workflows/deploy.yml` builds on push to `main` and deploys to GitHub Pages with `base` set to the repo name.
 
-- [ ] Tests: build succeeds (`npm run build` exit 0) and `dist/manifest.webmanifest` exists. Deploy verified by opening the Pages URL. Commit.
+- [x] Tests: build succeeds (`npm run build` exit 0) and `dist/manifest.webmanifest` exists. Commit.
+- [ ] Deploy verified by opening the Pages URL. (Needs GitHub: İzzet creates the repo, pushes `main`, and sets Pages → Source = GitHub Actions. Not done by the scheduled runs.)
 
 ### Task 14: Supabase sync + teacher login — BLOCKED until İzzet creates a free Supabase project and provides its URL + anon key
 
