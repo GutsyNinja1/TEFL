@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { z } from 'zod';
 import type { MapPrepositionsSchema } from '../content/schema';
 import { speak } from '../audio/speak';
+import { Picture } from './Picture';
 import type { ActivityProps } from './types';
 
 export type MapPrepositionsActivity = z.infer<typeof MapPrepositionsSchema>;
@@ -65,7 +66,7 @@ export function MapPrepositions({ activity, mode, onComplete }: ActivityProps<Ma
         {activity.scene !== 'grid' && <img class="map-prep__bg" src={activity.scene} alt="" aria-hidden="true" />}
         {activity.landmarks?.map((l) => (
           <span key={l.id} class="map-prep__landmark" style={{ left: `${l.x}%`, top: `${l.y}%` }} title={l.label}>
-            <span aria-hidden="true">{l.emoji}</span>
+            <Picture image={l.image} emoji={l.emoji} class="map-prep__picture" />
             <small>{l.label}</small>
           </span>
         ))}
@@ -84,7 +85,7 @@ export function MapPrepositions({ activity, mode, onComplete }: ActivityProps<Ma
                 if (!done) place(e.dataTransfer?.getData('text/plain') || selected, s.id);
               }}
             >
-              {o && <span aria-hidden="true">{o.emoji}</span>}
+              {o && <Picture image={o.image} emoji={o.emoji} class="map-prep__picture" />}
             </div>
           );
         })}
@@ -105,7 +106,7 @@ export function MapPrepositions({ activity, mode, onComplete }: ActivityProps<Ma
               e.dataTransfer?.setData('text/plain', o.id);
             }}
           >
-            <span aria-hidden="true">{o.emoji}</span> {o.label}
+            <Picture image={o.image} emoji={o.emoji} class="map-prep__picture" /> {o.label}
           </button>
         ))}
       </div>

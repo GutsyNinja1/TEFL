@@ -101,6 +101,33 @@ describe('MapPrepositions', () => {
     expect(MapPrepositionsSchema.safeParse(bad).success).toBe(false);
   });
 
+  it('shows ChatGPT pictures for landmarks, objects and placed objects when they exist', () => {
+    const withImages: MapPrepositionsActivity = {
+      ...map,
+      landmarks: [{ id: 'table', label: 'table', emoji: '🍽️', image: 'images/u01/table.webp', x: 30, y: 60 }],
+      objects: [
+        { id: 'cat', label: 'cat', emoji: '🐱', image: 'images/u01/cat.webp' },
+        { id: 'ball', label: 'ball', emoji: '⚽' },
+      ],
+    };
+    render(<MapPrepositions activity={withImages} mode="solo" onComplete={() => {}} />);
+    const srcs = () => [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'));
+    expect(srcs()).toEqual(['images/u01/table.webp', 'images/u01/cat.webp']);
+    expect(screen.getByRole('button', { name: 'ball' }).textContent).toContain('⚽');
+    tapObject('cat'); tapSlot('under-table');
+    expect(document.querySelector('[data-slot="under-table"] img')?.getAttribute('src')).toBe('images/u01/cat.webp');
+  });
+
+  it('schema keeps an image on landmarks and objects', () => {
+    const parsed = MapPrepositionsSchema.parse({
+      ...map,
+      landmarks: [{ id: 'table', label: 'table', emoji: '🍽️', image: 'images/u01/table.webp', x: 30, y: 60 }],
+      objects: [{ id: 'cat', label: 'cat', emoji: '🐱', image: 'images/u01/cat.webp' }, map.objects[1]],
+    });
+    expect(parsed.landmarks?.[0].image).toBe('images/u01/table.webp');
+    expect(parsed.objects[0].image).toBe('images/u01/cat.webp');
+  });
+
   it('is registered', () => {
     expect(getActivity('mapPrepositions')).toBe(MapPrepositions);
   });

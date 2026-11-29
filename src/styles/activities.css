@@ -17,6 +17,7 @@
 .missing-letters ol { list-style: none; padding: 0; display: grid; gap: 1rem; }
 .missing-letters__word { display: flex; align-items: center; gap: 1rem; }
 .missing-letters__picture { font-size: 2.5rem; }
+img.missing-letters__picture { width: 96px; height: 96px; object-fit: contain; }
 .missing-letters__letters { display: flex; gap: 0.25rem; font-size: 2rem; }
 .missing-letters__input { width: 64px; text-align: center; text-transform: lowercase; }
 .missing-letters--print .missing-letters__blanks { font-size: 1.75rem; letter-spacing: 0.4em; font-family: monospace; }
@@ -34,6 +35,8 @@
 .map-prep__objects { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1rem; }
 .map-prep__object { font-size: 1.3rem; }
 .map-prep__object.is-selected { outline: 4px solid #2a7de1; }
+img.map-prep__picture { width: 3.5rem; height: 3.5rem; object-fit: contain; }
+.map-prep__object img.map-prep__picture { width: 2.5rem; height: 2.5rem; vertical-align: middle; }
 
 /* GrammarChoice + ReadingQuestions */
 .choices { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0 1rem; }

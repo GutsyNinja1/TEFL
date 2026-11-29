@@ -189,6 +189,8 @@ vite-plugin-pwa (autoUpdate, precache app shell + content + images, manifest nam
 
 Generate a consistent illustration set in ChatGPT (one style prompt saved in `content/book1/style.md`), save to `public/images/u01/`, replace emoji with image paths, set `ready: true`. Test: `realContent` still passes and every image path exists.
 
+- [x] Done 2026-11-29 in a live session with İzzet: 28 cards in `public/images/u01/`, style in `content/book1/style.md`, Unit 1 `ready: true`.
+
 ---
 
 ## Execution notes for scheduled runs

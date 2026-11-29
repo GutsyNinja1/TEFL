@@ -2,7 +2,7 @@
   "id": "book1",
   "title": "Book 1 (Starters)",
   "units": [
-    { "id": "u01-where-things-are", "title": "Where things are", "order": 1, "ready": false },
+    { "id": "u01-where-things-are", "title": "Where things are", "order": 1, "ready": true },
     { "id": "u02-hello-numbers", "title": "Hello and numbers", "order": 2, "ready": false },
     { "id": "u03-colours", "title": "Colours", "order": 3, "ready": false },
     { "id": "u04-school-things", "title": "School things", "order": 4, "ready": false },

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
+import { existsSync } from 'node:fs';
 import { loadBook, loadUnit } from '../../src/content/loader';
 
 const root = join(process.cwd(), 'content', 'book1');
@@ -19,7 +20,7 @@ describe('real content', () => {
 
   it('unit 1 has 3 lessons each with ≥2 solo and ≥1 parent activities', () => {
     const unit = loadUnit(readJson(join(unitsDir, 'u01-where-things-are.json')));
-    expect(unit.ready).toBe(false);
+    expect(unit.ready).toBe(true);
     expect(unit.lessons).toHaveLength(3);
     for (const lesson of unit.lessons) {
       const acts = lesson.activities;
@@ -53,6 +54,41 @@ describe('real content', () => {
     const book2 = loadBook(readJson(join(process.cwd(), 'content', 'book2', 'book.json')));
     expect(book2.units.length).toBeGreaterThanOrEqual(4);
     expect(book2.units.every((u) => !u.ready)).toBe(true);
+  });
+});
+
+/** Every item that shows a picture, with where it sits (for messages). */
+function pictureItems(unit: ReturnType<typeof loadUnit>) {
+  const items: { where: string; image?: string }[] = [];
+  for (const l of unit.lessons)
+    for (const a of l.activities) {
+      const add = (list: { image?: string }[] | undefined, key: string) =>
+        list?.forEach((x, i) => items.push({ where: `${a.id} ${key}[${i}]`, image: x.image }));
+      if (a.type === 'pictureMatch') add(a.pairs, 'pairs');
+      if (a.type === 'missingLetters') add(a.words, 'words');
+      if (a.type === 'crossword') add(a.words, 'words');
+      if (a.type === 'mapPrepositions') {
+        add(a.objects, 'objects');
+        add(a.landmarks, 'landmarks');
+      }
+    }
+  return items;
+}
+
+describe('real content pictures', () => {
+  const units = unitFiles.map((f) => loadUnit(readJson(join(unitsDir, f))));
+
+  it('every image path points at a file in public/ (relative, so it works under the Pages base path)', () => {
+    for (const unit of units)
+      for (const it of pictureItems(unit).filter((x) => x.image)) {
+        expect(it.image!.startsWith('/'), it.where).toBe(false);
+        expect(existsSync(join(process.cwd(), 'public', it.image!)), `${it.where}: ${it.image}`).toBe(true);
+      }
+  });
+
+  it('a ready unit has a picture for every item', () => {
+    for (const unit of units.filter((u) => u.ready))
+      for (const it of pictureItems(unit)) expect(it.image, `${unit.id} ${it.where}`).toBeTruthy();
   });
 });
 
