@@ -1,6 +1,6 @@
 -- Mr. Isaac's English Book: database for progress sync.
 -- Run once in Supabase → SQL Editor. Safe to run again (it drops and recreates the functions and policies, not the data).
--- Before running: put the teacher's email in is_teacher() below.
+-- The teacher is the email in is_teacher() below.
 
 create extension if not exists pgcrypto;
 
@@ -43,7 +43,7 @@ create table if not exists public.results (
 -- ── Who is the teacher ─────────────────────────────────────────────────
 create or replace function public.is_teacher() returns boolean
 language sql stable
-as $$ select lower(coalesce(auth.jwt() ->> 'email', '')) = lower('TEACHER_EMAIL_HERE') $$;
+as $$ select lower(coalesce(auth.jwt() ->> 'email', '')) = lower('nopexp12@gmail.com') $$;
 
 -- ── Row level security: only the teacher reads or writes the tables ────
 alter table public.students enable row level security;
