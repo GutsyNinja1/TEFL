@@ -156,8 +156,8 @@ Schema: `writing { prompt, model?: string, lines: number }`. Lesson/print: promp
 
 Screens: StudentList (names → tap), StudentBook (current unit/lesson, notes, last results with mistakes highlighted, "place at unit", "send this lesson's practice" with per-activity toggles), LessonRunner (step through the lesson's activities in `lesson` mode, big screen layout), add note. Login gate component reads `store.isTeacher()` (local store: always true in dev).
 
-- [ ] Tests: `student list shows Hüseyin Efe and Zümra correctly and opens their book`; `send practice creates an assignment with only toggled-on activities and shows the link code`; `results panel lists mistakes from the last assignment`.
-- [ ] FAIL → implement → PASS → commit.
+- [x] Tests: `student list shows Hüseyin Efe and Zümra correctly and opens their book`; `send practice creates an assignment with only toggled-on activities and shows the link code`; `results panel lists mistakes from the last assignment`.
+- [x] FAIL → implement → PASS → commit.
 
 ### Task 11: Kid view
 

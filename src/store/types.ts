@@ -35,6 +35,8 @@ export type KidAssignment = {
 };
 
 export interface ProgressStore {
+  /** True when the teacher is logged in (the local store has no login: always true). */
+  isTeacher(): Promise<boolean>;
   /** Sorted by first name, Turkish collation. */
   listStudents(): Promise<Student[]>;
   addStudent(firstName: string, grade: Grade): Promise<Student>;

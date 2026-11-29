@@ -1,9 +1,11 @@
 import { render } from 'preact';
 import './activities';
 import './styles/activities.css';
+import './styles/teacher.css';
+import { book1Units } from './content/bookData';
+import { LocalProgressStore } from './store/localStore';
+import { TeacherApp } from './teacher/TeacherApp';
 
-function App() {
-  return <h1>Mr. Isaac's English Book</h1>;
-}
+const store = new LocalProgressStore();
 
-render(<App />, document.getElementById('app')!);
+render(<TeacherApp store={store} units={book1Units} />, document.getElementById('app')!);

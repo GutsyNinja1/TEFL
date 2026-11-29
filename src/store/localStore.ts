@@ -77,6 +77,10 @@ export class LocalProgressStore implements ProgressStore {
     }
   }
 
+  async isTeacher(): Promise<boolean> {
+    return true;
+  }
+
   async listStudents(): Promise<Student[]> {
     return [...this.data.students].sort((a, b) => a.firstName.localeCompare(b.firstName, 'tr'));
   }
